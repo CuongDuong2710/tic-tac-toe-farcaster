@@ -204,30 +204,28 @@ export default function TicTacToe({ onGameEnd }: TicTacToeProps) {
                 console.log('Network switch error:', error);
             }
 
-            // Use the same contract address as Flappy Bird for now, or a new one if provided
             const contractAddress = process.env.NEXT_PUBLIC_NFT_CONTRACT_ADDRESS;
             if (!contractAddress) {
                 alert('NFT Contract address not configured');
                 return;
             }
 
-            // Generate session ID and other params
-            const sessionId = `0x${Date.now().toString(16)}${Math.floor(Math.random() * 1000000).toString(16).padStart(8, '0')}`;
-            const score = 1; // 1 win
-            const gameTime = Math.floor(Date.now() / 1000);
-            const jumps = 0; // Not applicable for Tic Tac Toe, but keeping for compatibility if reusing contract
+            // Import ABI dynamically to avoid server-side issues
+            const TicTacToeABI = (await import('@/abi/TicTacToeNFT.json')).default;
+            const { encodeFunctionData, parseEther } = await import('viem');
 
-            // mintFlappyBirdNFT(bytes32,uint256,uint256,uint256) - reusing same function signature for simplicity if reusing contract
-            // Or we can assume a generic mint function. Let's stick to the raw transaction for now as requested.
-            const functionSelector = '0x3559e625';
-            const encodedData = `${functionSelector}${sessionId.slice(2).padStart(64, '0')}${score.toString(16).padStart(64, '0')}${gameTime.toString(16).padStart(64, '0')}${jumps.toString(16).padStart(64, '0')}`;
+            const encodedData = encodeFunctionData({
+                abi: TicTacToeABI,
+                functionName: 'mintVictoryNFT',
+                args: ['https://tic-tac-toe-base.vercel.app/metadata/victory.json', BigInt(1)], // URI and Score
+            });
 
             const txHash = await provider.request({
                 method: 'eth_sendTransaction',
                 params: [{
                     to: contractAddress,
                     from: accounts[0],
-                    value: '0x5AF3107A4000', // 0.0001 ETH
+                    value: '0x5AF3107A4000', // 0.0001 ETH (hardcoded for now, should match contract)
                     data: encodedData,
                 }],
             });
@@ -265,8 +263,8 @@ export default function TicTacToe({ onGameEnd }: TicTacToeProps) {
                             key={level}
                             onClick={() => { setDifficulty(level); resetGame(); }}
                             className={`px-4 py-1 rounded-full text-sm font-medium transition-colors ${difficulty === level
-                                    ? 'bg-blue-600 text-white'
-                                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                                ? 'bg-blue-600 text-white'
+                                : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
                                 }`}
                         >
                             {level.charAt(0).toUpperCase() + level.slice(1)}

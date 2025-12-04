@@ -29,7 +29,7 @@
     "dotenv": "^17.2.3",
     "eslint": "^9",
     "eslint-config-next": "16.0.5",
-    "hardhat": "^3.0.16",
+    "hardhat": "^2.22.17",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
