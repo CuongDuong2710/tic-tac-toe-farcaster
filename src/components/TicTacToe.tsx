@@ -205,8 +205,8 @@ export default function TicTacToe({ onGameEnd }: TicTacToeProps) {
             }
 
             const contractAddress = process.env.NEXT_PUBLIC_NFT_CONTRACT_ADDRESS;
-            if (!contractAddress) {
-                alert('NFT Contract address not configured');
+            if (!contractAddress || !contractAddress.startsWith('0x')) {
+                alert('NFT Contract address not configured or invalid');
                 return;
             }
 
@@ -223,8 +223,8 @@ export default function TicTacToe({ onGameEnd }: TicTacToeProps) {
             const txHash = await provider.request({
                 method: 'eth_sendTransaction',
                 params: [{
-                    to: contractAddress,
-                    from: accounts[0],
+                    to: contractAddress as `0x${string}`,
+                    from: accounts[0] as `0x${string}`,
                     value: '0x5AF3107A4000', // 0.0001 ETH (hardcoded for now, should match contract)
                     data: encodedData,
                 }],
