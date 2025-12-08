@@ -2,11 +2,11 @@
     "miniapp": {
         "version": "1",
         "name": "Tic Tac Toe Base",
-        "iconUrl": "https://tic-tac-toe-base.vercel.app/icon.png",
+        "iconUrl": "https://tic-tac-toe-farcaster-mini.vercel.app/icon.png",
         "homeUrl": "https://tic-tac-toe-base.vercel.app",
-        "imageUrl": "https://tic-tac-toe-base.vercel.app/og.png",
+        "imageUrl": "https://tic-tac-toe-farcaster-mini.vercel.app/og.png",
         "buttonTitle": "Play Tic Tac Toe",
-        "splashImageUrl": "https://tic-tac-toe-base.vercel.app/icon.png",
+        "splashImageUrl": "https://tic-tac-toe-farcaster-mini.vercel.app/icon.png",
         "splashBackgroundColor": "#3b82f6",
         "requiredChains": [
             "eip155:8453"

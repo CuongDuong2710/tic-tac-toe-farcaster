@@ -217,7 +217,7 @@ export default function TicTacToe({ onGameEnd }: TicTacToeProps) {
             const encodedData = encodeFunctionData({
                 abi: TicTacToeABI,
                 functionName: 'mintVictoryNFT',
-                args: ['https://tic-tac-toe-base.vercel.app/metadata/victory.json', BigInt(1)], // URI and Score
+                args: ['https://tic-tac-toe-farcaster-mini.vercel.app/metadata/victory.json', BigInt(1)], // URI and Score
             });
 
             const txHash = await provider.request({
