@@ -8,7 +8,7 @@
         "version": "1",
         "name": "Tic Tac Toe Base",
         "iconUrl": "https://tic-tac-toe-farcaster-mini.vercel.app/icon.png",
-        "homeUrl": "https://tic-tac-toe-base.vercel.app",
+        "homeUrl": "https://tic-tac-toe-farcaster-mini.vercel.app",
         "imageUrl": "https://tic-tac-toe-farcaster-mini.vercel.app/og.png",
         "buttonTitle": "Play Tic Tac Toe",
         "splashImageUrl": "https://tic-tac-toe-farcaster-mini.vercel.app/icon.png",
