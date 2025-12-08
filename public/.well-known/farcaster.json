@@ -1,4 +1,9 @@
 {
+    "accountAssociation": {
+        "header": "eyJmaWQiOjE5Mjk5NSwidHlwZSI6ImF1dGgiLCJrZXkiOiIweDlBNzc3MUE4NkM4RGM0NUJlM2VCNEQ1MEU2QTk0NzEwNjA0NDBlNjEifQ",
+        "payload": "eyJkb21haW4iOiJ0aWMtdGFjLXRvZS1mYXJjYXN0ZXItbWluaS52ZXJjZWwuYXBwIn0",
+        "signature": "0fPOlf4bTVHJgM6EFi94fqqWTRdmIv5OvNcVbkZ04OIxnVdxg9oo4rdm0bXVthulge8T/R3vsDMK4qusYJNHShw="
+    },
     "miniapp": {
         "version": "1",
         "name": "Tic Tac Toe Base",
